@@ -91,10 +91,12 @@ section{padding:70px 0 30px}
 .card:nth-child(even) .cover::after{transform:rotate(-1.8deg);background:var(--yellow);opacity:.5}
 .card:hover .cover,.card:focus-visible .cover{transform:translateY(-6px);box-shadow:0 4px 0 rgba(98,63,27,.08),0 22px 36px rgba(63,73,165,.24)}
 .cover .im{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:4/3}
+.cover .im::after{content:"";position:absolute;inset:0;background:rgba(255,248,239,.56);pointer-events:none;transition:opacity .35s ease;z-index:1}
+.card:hover .cover .im::after,.card:focus-visible .cover .im::after{opacity:0}
 .card:nth-child(1) .cover{background:var(--ivory);padding:14px}
 .card:nth-child(2) .cover,.card:nth-child(4) .cover{background:var(--sand)}
 .card:nth-child(3) .cover{background:var(--pyellow)}
-.slide{position:absolute;left:0;bottom:0;background:var(--navy);color:var(--ivory);font-weight:700;padding:10px 18px;border-radius:0 14px 0 0;transform:translateY(101%);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+.slide{position:absolute;left:0;bottom:0;z-index:2;background:var(--navy);color:var(--ivory);font-weight:700;padding:10px 18px;border-radius:0 14px 0 0;transform:translateY(101%);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
 .card:hover .slide,.card:focus-visible .slide{transform:none}
 .more{display:none;color:var(--navy);font-weight:700;margin-top:6px}
 @media (hover:none),(max-width:860px){.slide{display:none}.more{display:block}}
@@ -113,7 +115,7 @@ section{padding:70px 0 30px}
   background-image:repeating-linear-gradient(transparent 0 35px,rgba(98,63,27,.16) 35px 36px);display:grid;grid-template-columns:260px 1fr;gap:52px;outline:2px dashed rgba(98,63,27,.3);outline-offset:-10px}
 .nb::before{content:"";position:absolute;left:22px;top:26px;bottom:26px;width:22px;background:radial-gradient(circle,var(--ivory) 6px,#9AA3B8 7px 8px,transparent 9px) 0 0/22px 36px repeat-y}
 .portrait{position:relative;transform:rotate(-2deg);background:#fff;padding:10px 10px 38px;box-shadow:0 8px 18px rgba(98,63,27,.2)}
-.portrait .im{aspect-ratio:4/5;overflow:hidden}.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait .im{aspect-ratio:4/5;overflow:hidden}.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 .portrait::before{content:"";position:absolute;top:-18px;right:24px;width:20px;height:56px;border:4px solid var(--red);border-radius:12px;transform:rotate(10deg)}
 .nb h2{margin-bottom:14px}
 .nb p{max-width:60ch;margin:0 0 18px;font-size:1.25rem;line-height:36px}
@@ -286,7 +288,7 @@ var CONFIG = {
     linkedin: "https://www.linkedin.com/in/sheema-k-baa8a7351/"
   },
   about: {
-    portrait: "", portraitAlt: "Portrait of Sheema K.",
+    portrait: "images/sheema-portrait.jpg", portraitAlt: "Portrait of Sheema K.",
     bio: "Graphic designer and digital artist with a background in animation, currently pursuing a B.Sc. in Animation and VFX at Amity University Mumbai. Focused on brand identity, 2D illustration, packaging, and visual storytelling.",
     skills: ["Adobe Illustrator", "Adobe Photoshop", "Figma", "Canva", "ibisPaint", "Brand Identity", "2D Illustration", "Visual Storytelling"]
   },
@@ -440,8 +442,8 @@ var CONFIG = {
   /* work grid */
   $('grid').innerHTML = C.projects.map(function(p){
     var a = imgWrapAttrs(p);
-    return '<a class="card" href="#' + p.id + '"><div class="cover"><div class="im' + a.cls + '"' + a.st + '>' + media(p.cover, p.coverAlt, p.coverAlt || p.title + ' cover', true) + '<span class="slide" aria-hidden="true">View case study ↗</span></div></div>' +
-      '<div class="cap"><h3>' + esc(p.title) + '</h3><p>' + esc(p.discipline) + '</p>' + (p.role ? '<p class="role">' + esc(p.role) + '</p>' : '') + '<span class="more">View case study ↗</span></div></a>';
+    return '<a class="card" href="#' + p.id + '"><div class="cover"><div class="im' + a.cls + '"' + a.st + '>' + media(p.cover, p.coverAlt, p.coverAlt || p.title + ' cover', true) + '<span class="slide" aria-hidden="true">View brand identity ↗</span></div></div>' +
+      '<div class="cap"><h3>' + esc(p.title) + '</h3><p>' + esc(p.discipline) + '</p>' + (p.role ? '<p class="role">' + esc(p.role) + '</p>' : '') + '<span class="more">View brand identity ↗</span></div></a>';
   }).join('');
 
   /* gentle fade-up for project cards as they scroll into view */
