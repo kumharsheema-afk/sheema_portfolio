@@ -85,7 +85,7 @@ header nav .res{border:2px solid var(--navy);border-radius:999px;padding:4px 14p
 section{padding:70px 0 30px}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:34px 28px;align-items:start}
 .card{display:block;text-decoration:none;color:inherit;position:relative;transition:transform .25s}
-.card:nth-child(1){grid-column:span 8}.card:nth-child(2){grid-column:span 4;margin-top:60px}.card:nth-child(3){grid-column:span 5}.card:nth-child(4){grid-column:span 7;margin-top:40px}
+.card:nth-child(1){grid-column:span 8}.card:nth-child(2){grid-column:span 4;margin-top:60px}.card:nth-child(3){grid-column:span 5}.card:nth-child(4){grid-column:span 7;margin-top:40px}.card:nth-child(5){grid-column:3 / span 8;margin-top:28px}
 .cover{position:relative;background:var(--paper);padding:10px;border-radius:6px;box-shadow:0 2px 0 rgba(98,63,27,.08),0 12px 26px rgba(63,73,165,.14);transition:box-shadow .25s,transform .25s}
 .cover::after{content:"";position:absolute;inset:0;background:var(--yellow);border-radius:6px;transform:rotate(1.6deg);z-index:-1;opacity:.6}
 .card:nth-child(even) .cover::after{transform:rotate(-1.8deg);background:var(--yellow);opacity:.5}
@@ -93,17 +93,20 @@ section{padding:70px 0 30px}
 .cover .im{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:4/3}
 .cover .im::after{content:"";position:absolute;inset:0;background:rgba(255,248,239,.56);pointer-events:none;transition:opacity .35s ease;z-index:1}
 .card:hover .cover .im::after,.card:focus-visible .cover .im::after{opacity:0}
-.card:nth-child(1) .cover{background:var(--ivory);padding:14px}
+.card:nth-child(1) .cover,.card:nth-child(5) .cover{background:var(--ivory);padding:14px}
 .card:nth-child(2) .cover,.card:nth-child(4) .cover{background:var(--sand)}
 .card:nth-child(3) .cover{background:var(--pyellow)}
-.slide{position:absolute;left:0;bottom:0;z-index:2;background:var(--navy);color:var(--ivory);font-weight:700;padding:10px 18px;border-radius:0 14px 0 0;transform:translateY(101%);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+.slide{position:absolute;left:0;bottom:0;z-index:2;white-space:nowrap;font-size:clamp(.78rem,1.05vw,.95rem);background:var(--navy);color:var(--ivory);font-weight:700;padding:9px 14px;border-radius:0 14px 0 0;transform:translateY(101%);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
 .card:hover .slide,.card:focus-visible .slide{transform:none}
 .more{display:none;color:var(--navy);font-weight:700;margin-top:6px}
 @media (hover:none),(max-width:860px){.slide{display:none}.more{display:block}}
-.card:nth-child(1) .im{aspect-ratio:16/11}.card:nth-child(2) .im{aspect-ratio:4/5}
+.card:nth-child(1) .im{aspect-ratio:16/11}.card:nth-child(2) .im{aspect-ratio:4/5}.card:nth-child(5) .im{aspect-ratio:16/9}
 .cover img{width:100%;height:100%;object-fit:cover}
+.triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;height:100%;padding:12px;background:linear-gradient(135deg,#EAE0D5,#F6EFE6)}
+.triptych img{width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 6px 14px rgba(98,63,27,.18)}
 .card:nth-child(1)::before{content:"";position:absolute;top:-20px;left:30px;width:20px;height:54px;border:3px solid #9AA3B8;border-radius:12px;z-index:2;transform:rotate(8deg)}
 .card:nth-child(3) .cover::before{content:"";position:absolute;top:-12px;left:42%;width:92px;height:26px;background:rgba(237,189,96,.7);transform:rotate(-3deg);z-index:2}
+.card:nth-child(5) .cover::before{content:"";position:absolute;top:-12px;left:43%;width:98px;height:26px;background:rgba(237,189,96,.75);transform:rotate(-2deg);z-index:2}
 .cap{padding:14px 4px 0}
 .cap h3{font-size:clamp(1.3rem,2.6vw,1.9rem)}
 .cap p{margin:4px 0 0;font-size:.95rem}
@@ -157,6 +160,28 @@ footer{padding:26px 0 40px;font-size:.9rem;border-top:2px dashed rgba(63,73,165,
 .shot figcaption{font-weight:700;color:var(--navy);margin-top:8px}
 .stream{display:flex;flex-direction:column;gap:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 16px 36px rgba(63,73,165,.18)}
 .stream img,.stream video{display:block;width:100%;height:auto;margin:0;padding:0;border:0}
+/* parallax poster gallery */
+.px-wrap{position:relative;padding:24px 0 42px;overflow:hidden;border-radius:20px;background:linear-gradient(180deg,rgba(255,253,248,.92),rgba(248,231,184,.3));border:2px dashed rgba(98,63,27,.22)}
+.px-orb{position:absolute;border-radius:50%;pointer-events:none;z-index:0;opacity:.45;will-change:transform}
+.px-orb.o1{width:240px;height:240px;top:4%;left:-60px;background:radial-gradient(circle,var(--yellow),transparent 70%)}
+.px-orb.o2{width:300px;height:300px;top:38%;right:-80px;background:radial-gradient(circle,var(--blue),transparent 70%)}
+.px-orb.o3{width:260px;height:260px;bottom:6%;left:14%;background:radial-gradient(circle,rgba(171,55,48,.28),transparent 70%)}
+.px-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,1fr);gap:56px 38px;padding:28px 28px 64px;align-items:start}
+.px-card{position:relative;will-change:transform;cursor:zoom-in;transform-style:preserve-3d}
+.px-card:nth-child(even){margin-top:56px}
+.px-frame{position:relative;background:var(--paper);padding:10px;border-radius:10px;box-shadow:0 16px 34px rgba(63,73,165,.18);overflow:hidden;transition:box-shadow .28s ease}
+.px-card:hover .px-frame{box-shadow:0 24px 46px rgba(63,73,165,.28)}
+.px-frame img{display:block;width:100%;height:auto;border-radius:5px;transition:transform .38s cubic-bezier(.2,.9,.3,1)}
+.px-card:hover .px-frame img{transform:scale(1.03)}
+.px-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px 2px;will-change:transform}
+.px-num{font:700 .78rem var(--body);letter-spacing:.16em;color:var(--red)}
+.px-title{font-family:var(--head);font-size:1.05rem;color:var(--navy)}
+@media (max-width:760px){.px-grid{grid-template-columns:1fr;gap:34px;padding:18px 14px 36px}.px-card:nth-child(even){margin-top:0}}
+.lb-card{position:relative;max-width:min(94vw,920px);max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb-card img{max-width:100%;max-height:80vh;width:auto;height:auto;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5);background:#111}
+.lb-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;color:var(--ivory);font-weight:700}
+.lb-btn{border:2px solid var(--ivory);background:rgba(255,248,239,.14);color:var(--ivory);border-radius:999px;padding:6px 14px;font:700 .9rem var(--body);cursor:pointer}
+.lb-btn:hover{background:var(--yellow);color:var(--brown);border-color:var(--yellow)}
 .pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px}
 
 @media (max-width:860px){
@@ -419,7 +444,29 @@ var CONFIG = {
         { src:"images/healed you/15.png", alt:"Healed You mark in gym environment" },
         { src:"images/healed you/16.png", alt:"Healed You outdoor billboard campaign" }
       ],
-      gallery:[ {label:"Campaign concepts",src:"",alt:""}, {label:"Layouts",src:"",alt:""}, {label:"Social media series",src:"",alt:""}, {label:"Final applications",src:"",alt:""} ] }
+      gallery:[ {label:"Campaign concepts",src:"",alt:""}, {label:"Layouts",src:"",alt:""}, {label:"Social media series",src:"",alt:""}, {label:"Final applications",src:"",alt:""} ] },
+    { id:"poster-design", title:"Poster Design", discipline:"Editorial, film & campaign posters", role:"",
+      hoverLabel:"View poster design", layout:"parallax",
+      covers:[
+        "images/Creative stuff/1 (2).jpg",
+        "images/Creative stuff/1 (4).jpg",
+        "images/Creative stuff/1 (1).png"
+      ],
+      cover:"images/Creative stuff/1 (4).jpg", coverAlt:"Poster Design collection cover", brief:"", deliverables:"", problem:"", reasoning:"",
+      year:"", outcome:"", credits:"",
+      stream:[
+        { src:"images/Creative stuff/1 (1).jpg", title:"Gator", alt:"Gator editorial poster design" },
+        { src:"images/Creative stuff/1 (1).png", title:"The Possessed", alt:"The Possessed film poster design" },
+        { src:"images/Creative stuff/1 (2).jpg", title:"Friday", alt:"Friday typography poster design" },
+        { src:"images/Creative stuff/1 (2).png", title:"Shaatir Bandit", alt:"Shaatir Bandit movie poster design" },
+        { src:"images/Creative stuff/1 (3).jpg", title:"Despair / Hopeless", alt:"Despair Hopeless experimental poster design" },
+        { src:"images/Creative stuff/1 (3).png", title:"Hear The Game", alt:"Hear The Game Audeze product poster" },
+        { src:"images/Creative stuff/1 (4).jpg", title:"Funday", alt:"Funday editorial poster design" },
+        { src:"images/Creative stuff/1 (4).png", title:"CL/80 Koss", alt:"CL/80 Koss retro audio poster design" },
+        { src:"images/Creative stuff/1 (5).jpg", title:"Leave or Believe", alt:"Leave or Believe graphic poster design" },
+        { src:"images/Creative stuff/1 (5).png", title:"The Mute Witness", alt:"The Mute Witness film poster design" }
+      ],
+      gallery:[] }
   ]
 };
 /* ============================ END OF CONFIG ============================ */
@@ -485,6 +532,18 @@ var CONFIG = {
   <div class="res-card" id="resCard"></div>
 </div>
 
+<div class="modal" id="lbModal" role="dialog" aria-modal="true" aria-label="Poster preview" hidden>
+  <div class="lb-card">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-bar">
+      <button class="lb-btn" id="lbPrev" type="button">← Prev</button>
+      <span id="lbCap"></span>
+      <button class="lb-btn" id="lbNext" type="button">Next →</button>
+      <button class="lb-btn" id="lbClose" type="button">Close ×</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   var C = CONFIG, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -522,8 +581,12 @@ var CONFIG = {
   /* work grid */
   $('grid').innerHTML = C.projects.map(function(p){
     var a = imgWrapAttrs(p);
-    return '<a class="card" href="#' + p.id + '"><div class="cover"><div class="im' + a.cls + '"' + a.st + '>' + media(p.cover, p.coverAlt, p.coverAlt || p.title + ' cover', true) + '<span class="slide" aria-hidden="true">View brand identity ↗</span></div></div>' +
-      '<div class="cap"><h3>' + esc(p.title) + '</h3><p>' + esc(p.discipline) + '</p>' + (p.role ? '<p class="role">' + esc(p.role) + '</p>' : '') + '<span class="more">View brand identity ↗</span></div></a>';
+    var lbl = esc(p.hoverLabel || 'View brand identity');
+    var inner = (p.covers && p.covers.length)
+      ? '<div class="triptych">' + p.covers.map(function(c, idx){ return '<img src="' + esc(encodeURI(c)) + '" alt="' + esc(p.title + ' poster ' + (idx + 1)) + '" decoding="async">'; }).join('') + '</div>'
+      : media(p.cover, p.coverAlt, p.coverAlt || p.title + ' cover', true);
+    return '<a class="card" href="#' + p.id + '"><div class="cover"><div class="im' + a.cls + '"' + a.st + '>' + inner + '<span class="slide" aria-hidden="true">' + lbl + ' ↗</span></div></div>' +
+      '<div class="cap"><h3>' + esc(p.title) + '</h3><p>' + esc(p.discipline) + '</p>' + (p.role ? '<p class="role">' + esc(p.role) + '</p>' : '') + '<span class="more">' + lbl + ' ↗</span></div></a>';
   }).join('');
 
   /* gentle fade-up for project cards as they scroll into view */
@@ -662,11 +725,102 @@ var CONFIG = {
     }
     return '<img src="' + url + '" alt="' + esc(item.alt || '') + '"' + (i > 0 ? ' loading="lazy" decoding="async"' : '') + '>';
   }
+
+  var pxCleanup = null, lbItems = [], lbIdx = 0;
+  function openLb(idx){
+    if(!lbItems.length) return;
+    lbIdx = (idx + lbItems.length) % lbItems.length;
+    var it = lbItems[lbIdx];
+    $('lbImg').src = encodeURI(it.src);
+    $('lbImg').alt = it.alt || it.title || '';
+    $('lbCap').textContent = (it.title ? it.title + ' · ' : '') + (lbIdx + 1) + ' / ' + lbItems.length;
+    $('lbModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb(){
+    $('lbModal').hidden = true;
+    document.body.style.overflow = '';
+  }
+  $('lbPrev').addEventListener('click', function(){ openLb(lbIdx - 1); });
+  $('lbNext').addEventListener('click', function(){ openLb(lbIdx + 1); });
+  $('lbClose').addEventListener('click', closeLb);
+  $('lbModal').addEventListener('click', function(e){ if(e.target === $('lbModal')) closeLb(); });
+  addEventListener('keydown', function(e){
+    if($('lbModal').hidden) return;
+    if(e.key === 'Escape') closeLb();
+    else if(e.key === 'ArrowLeft') openLb(lbIdx - 1);
+    else if(e.key === 'ArrowRight') openLb(lbIdx + 1);
+  });
+
+  function initParallax(items){
+    lbItems = items;
+    var wrap = document.querySelector('.px-wrap');
+    if(!wrap) return;
+    var cards = [].slice.call(wrap.querySelectorAll('.px-card'));
+    var orbs = [].slice.call(wrap.querySelectorAll('.px-orb'));
+    cards.forEach(function(card, idx){
+      card.addEventListener('click', function(){ openLb(idx); });
+      card.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLb(idx); } });
+      if(!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches){
+        var frame = card.querySelector('.px-frame');
+        card.addEventListener('pointermove', function(e){
+          var r = frame.getBoundingClientRect();
+          var rx = ((e.clientY - r.top) / r.height - .5) * -7;
+          var ry = ((e.clientX - r.left) / r.width - .5) * 7;
+          frame.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+        });
+        card.addEventListener('pointerleave', function(){ frame.style.transform = ''; });
+      }
+    });
+    if(reduce) return;
+    var raf = 0;
+    function update(){
+      raf = 0;
+      if($('case').hidden) return;
+      var vh = innerHeight || 800, mob = innerWidth <= 760;
+      orbs.forEach(function(o){
+        var sp = parseFloat(o.dataset.speed || 0);
+        var wr = wrap.getBoundingClientRect();
+        o.style.transform = 'translate3d(0,' + ((wr.top - vh * .5) * sp).toFixed(1) + 'px,0)';
+      });
+      cards.forEach(function(c){
+        var sp = parseFloat(c.dataset.speed || 0) * (mob ? .45 : 1);
+        var r = c.getBoundingClientRect();
+        var delta = (r.top + r.height * .5 - vh * .5) * sp;
+        c.style.transform = 'translate3d(0,' + delta.toFixed(1) + 'px,0)';
+        var meta = c.querySelector('.px-meta');
+        if(meta) meta.style.transform = 'translate3d(0,' + (delta * -.22).toFixed(1) + 'px,0)';
+      });
+    }
+    function onScroll(){ if(!raf) raf = requestAnimationFrame(update); }
+    addEventListener('scroll', onScroll, { passive:true });
+    addEventListener('resize', onScroll, { passive:true });
+    update();
+    pxCleanup = function(){
+      removeEventListener('scroll', onScroll);
+      removeEventListener('resize', onScroll);
+      if(raf) cancelAnimationFrame(raf);
+    };
+  }
+
   function renderCase(i){
+    if(pxCleanup){ pxCleanup(); pxCleanup = null; }
     var p = C.projects[i], n = C.projects[(i + 1) % C.projects.length];
     var navHtml = '<header class="top"><a class="logo" href="#top">' + esc(C.name) + '</a><nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="' + esc(C.contact.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a><a class="res" href="' + esc(C.contact.behance) + '" target="_blank" rel="noopener">Behance</a></nav></header>';
     var bodyHtml = '';
-    if(p.stream && p.stream.length){
+    if(p.layout === 'parallax' && p.stream && p.stream.length){
+      bodyHtml = '<div class="px-wrap">' +
+        '<div class="px-orb o1" data-speed="-0.16" aria-hidden="true"></div>' +
+        '<div class="px-orb o2" data-speed="0.18" aria-hidden="true"></div>' +
+        '<div class="px-orb o3" data-speed="-0.12" aria-hidden="true"></div>' +
+        '<div class="px-grid">' + p.stream.map(function(item, idx){
+          var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+          var sp = idx % 2 === 0 ? '-0.11' : '0.13';
+          return '<div class="px-card" tabindex="0" role="button" aria-label="Open ' + esc(item.title || ('Poster ' + num)) + '" data-speed="' + sp + '">' +
+            '<div class="px-frame"><img src="' + esc(encodeURI(item.src)) + '" alt="' + esc(item.alt || item.title || '') + '"' + (idx > 3 ? ' loading="lazy" decoding="async"' : '') + '></div>' +
+            '<div class="px-meta"><span class="px-num">' + num + '</span><span class="px-title">' + esc(item.title || '') + '</span></div></div>';
+        }).join('') + '</div></div>';
+    } else if(p.stream && p.stream.length){
       bodyHtml = '<div class="stream">' + p.stream.map(renderStreamItem).join('') + '</div>';
     } else {
       var hero = (p.gallery[0] && p.gallery[0].src) ? p.gallery[0] : { src:p.cover, alt:p.coverAlt };
@@ -686,6 +840,7 @@ var CONFIG = {
       '<article class="case"><a class="back" href="#work">← Back to work</a><h1>' + esc(p.title) + '</h1><span class="tag">' + esc(p.discipline) + '</span>' +
       bodyHtml +
       '<div class="pager"><a class="btn alt" href="#work">← Back to work</a><a class="btn" href="#' + n.id + '">Next: ' + esc(n.title) + ' →</a></div></article></div>';
+    if(p.layout === 'parallax' && p.stream && p.stream.length) initParallax(p.stream);
   }
 
   /* hash router: #project-id opens a case study, anything else shows the home page */
