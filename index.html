@@ -155,6 +155,8 @@ footer{padding:26px 0 40px;font-size:.9rem;border-top:2px dashed rgba(63,73,165,
 .shot figure{margin:0}.shot .im{aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:var(--paper);padding:8px;box-shadow:0 10px 22px rgba(63,73,165,.14)}
 .shot img{width:100%;height:100%;object-fit:cover;border-radius:3px}.shot .ph{border-radius:3px}
 .shot figcaption{font-weight:700;color:var(--navy);margin-top:8px}
+.stream{display:flex;flex-direction:column;gap:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 16px 36px rgba(63,73,165,.18)}
+.stream img,.stream video{display:block;width:100%;height:auto;margin:0;padding:0;border:0}
 .pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px}
 
 @media (max-width:860px){
@@ -327,6 +329,22 @@ var CONFIG = {
     { id:"aloetouch", title:"Aloetouch", discipline:"Skincare brand identity", role:"",
       cover:"images/aloetouch-cover.png", bg:"#37330D", fit:true, coverAlt:"Aloetouch brand cover", brief:"", deliverables:"", problem:"", reasoning:"",
       year:"", outcome:"", credits:"",
+      stream:[
+        { src:"images/aloetouch/01-brand-guidelines.png", alt:"Aloetouch brand guidelines overview" },
+        { src:"images/aloetouch/02-showcase-video.mp4", alt:"Aloetouch brand showcase video", type:"video" },
+        { src:"images/aloetouch/03-product-trio.jpg", alt:"Aloetouch skincare product lineup" },
+        { src:"images/aloetouch/04-serum-splash.jpg", alt:"Aloetouch Aloe Vera Dual Serum splash" },
+        { src:"images/aloetouch/05-business-cards.jpg", alt:"Aloetouch business card stationery" },
+        { src:"images/aloetouch/06-facewash-trio.jpg", alt:"Aloetouch Gentle Foaming Face Wash trio" },
+        { src:"images/aloetouch/07-pedestal-lineup.jpg", alt:"Aloetouch skincare range on pedestals" },
+        { src:"images/aloetouch/08-mood-grid.jpg", alt:"Aloetouch brand mood and lifestyle grid" },
+        { src:"images/aloetouch/09-lotion-shampoo.jpg", alt:"Aloetouch Hydrating Body Lotion and Nourishing Shampoo" },
+        { src:"images/aloetouch/10-serum-dropper.jpg", alt:"Aloetouch Aloe Vera Dual Serum dropper" },
+        { src:"images/aloetouch/11-facewash-hand.jpg", alt:"Aloetouch Gentle Foaming Face Wash in hand" },
+        { src:"images/aloetouch/12-packaging-lineup.jpg", alt:"Aloetouch packaging design dieline and full product lineup" },
+        { src:"images/aloetouch/13-hair-lotion.jpg", alt:"Aloetouch Nourishing Shampoo and Hydrating Body Lotion campaign" },
+        { src:"images/aloetouch/14-box-flatlay.jpg", alt:"Aloetouch Gentle Foaming Face Wash box and bottle" }
+      ],
       gallery:[ {label:"Logo development",src:"",alt:""}, {label:"Color and typography",src:"",alt:""}, {label:"Layouts",src:"",alt:""}, {label:"Final applications",src:"",alt:""} ] },
     { id:"cafe-kaffa", title:"Cafe Kaffa", discipline:"Wellness brand identity", role:"",
       cover:"images/cafe-kaffa-cover.jpg", bg:"#F0E9E1", fit:true, coverAlt:"Cafe Kaffa Coffee and Community brand cover", brief:"", deliverables:"", problem:"", reasoning:"",
@@ -574,22 +592,35 @@ var CONFIG = {
   $('viewWork').addEventListener('click', openFolder);
 
   /* case study view */
+  function renderStreamItem(item, i){
+    if(item.type === 'video' || /\.(mp4|webm|mov)$/i.test(item.src)){
+      return '<video src="' + esc(item.src) + '" autoplay loop muted playsinline controls preload="metadata" aria-label="' + esc(item.alt || 'Project video') + '"></video>';
+    }
+    return '<img src="' + esc(item.src) + '" alt="' + esc(item.alt || '') + '"' + (i > 0 ? ' loading="lazy" decoding="async"' : '') + '>';
+  }
   function renderCase(i){
     var p = C.projects[i], n = C.projects[(i + 1) % C.projects.length];
-    var hero = (p.gallery[0] && p.gallery[0].src) ? p.gallery[0] : { src:p.cover, alt:p.coverAlt };
-    var a = (p.gallery[0] && p.gallery[0].src) ? { cls:'', st:'' } : imgWrapAttrs(p);
-    var facts = '<div><h3>The brief</h3><p>' + txt(p.brief, 'Summarise the brief in two sentences.') + '</p></div>' +
-      '<div><h3>My role</h3><p>' + txt(p.role, 'Describe what you did.') + '</p></div>' +
-      '<div><h3>Deliverables</h3><p>' + txt(p.deliverables, 'List what you delivered.') + '</p></div>';
-    var extra = [['Year', p.year], ['Outcome', p.outcome], ['Credits', p.credits]].filter(function(x){ return x[1]; });
-    $('case').innerHTML = '<div class="wrap"><header class="top"><a class="logo" href="#top">' + esc(C.name) + '</a><nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="' + esc(C.contact.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a><a class="res" href="' + esc(C.contact.behance) + '" target="_blank" rel="noopener">Behance</a></nav></header>' +
+    var navHtml = '<header class="top"><a class="logo" href="#top">' + esc(C.name) + '</a><nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="' + esc(C.contact.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a><a class="res" href="' + esc(C.contact.behance) + '" target="_blank" rel="noopener">Behance</a></nav></header>';
+    var bodyHtml = '';
+    if(p.stream && p.stream.length){
+      bodyHtml = '<div class="stream">' + p.stream.map(renderStreamItem).join('') + '</div>';
+    } else {
+      var hero = (p.gallery[0] && p.gallery[0].src) ? p.gallery[0] : { src:p.cover, alt:p.coverAlt };
+      var a = (p.gallery[0] && p.gallery[0].src) ? { cls:'', st:'' } : imgWrapAttrs(p);
+      var facts = '<div><h3>The brief</h3><p>' + txt(p.brief, 'Summarise the brief in two sentences.') + '</p></div>' +
+        '<div><h3>My role</h3><p>' + txt(p.role, 'Describe what you did.') + '</p></div>' +
+        '<div><h3>Deliverables</h3><p>' + txt(p.deliverables, 'List what you delivered.') + '</p></div>';
+      var extra = [['Year', p.year], ['Outcome', p.outcome], ['Credits', p.credits]].filter(function(x){ return x[1]; });
+      bodyHtml = '<div class="hero-img"><div class="im' + a.cls + '"' + a.st + '>' + media(hero.src, hero.alt, p.title + ' hero image', false) + '</div></div>' +
+        '<div class="facts">' + facts + '</div>' +
+        (extra.length ? '<div class="facts">' + extra.map(function(x){ return '<div><h3>' + x[0] + '</h3><p>' + esc(x[1]) + '</p></div>'; }).join('') + '</div>' : '') +
+        '<div class="note"><h2>The design problem</h2><p>' + txt(p.problem, 'What problem did this project need to solve? Who was it for?') + '</p></div>' +
+        '<div class="note"><h2>My decisions</h2><p>' + txt(p.reasoning, 'Explain why you chose this direction: logo, color, typography, layout.') + '</p></div>' +
+        '<div class="shots">' + p.gallery.map(function(g){ return '<div class="shot"><figure><div class="im">' + media(g.src, g.alt, g.label, true) + '</div><figcaption>' + esc(g.label) + '</figcaption></figure></div>'; }).join('') + '</div>';
+    }
+    $('case').innerHTML = '<div class="wrap">' + navHtml +
       '<article class="case"><a class="back" href="#work">← Back to work</a><h1>' + esc(p.title) + '</h1><span class="tag">' + esc(p.discipline) + '</span>' +
-      '<div class="hero-img"><div class="im' + a.cls + '"' + a.st + '>' + media(hero.src, hero.alt, p.title + ' hero image', false) + '</div></div>' +
-      '<div class="facts">' + facts + '</div>' +
-      (extra.length ? '<div class="facts">' + extra.map(function(x){ return '<div><h3>' + x[0] + '</h3><p>' + esc(x[1]) + '</p></div>'; }).join('') + '</div>' : '') +
-      '<div class="note"><h2>The design problem</h2><p>' + txt(p.problem, 'What problem did this project need to solve? Who was it for?') + '</p></div>' +
-      '<div class="note"><h2>My decisions</h2><p>' + txt(p.reasoning, 'Explain why you chose this direction: logo, color, typography, layout.') + '</p></div>' +
-      '<div class="shots">' + p.gallery.map(function(g){ return '<div class="shot"><figure><div class="im">' + media(g.src, g.alt, g.label, true) + '</div><figcaption>' + esc(g.label) + '</figcaption></figure></div>'; }).join('') + '</div>' +
+      bodyHtml +
       '<div class="pager"><a class="btn alt" href="#work">← Back to work</a><a class="btn" href="#' + n.id + '">Next: ' + esc(n.title) + ' →</a></div></article></div>';
   }
 
