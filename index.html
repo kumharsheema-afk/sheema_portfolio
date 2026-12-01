@@ -349,10 +349,54 @@ var CONFIG = {
     { id:"cafe-kaffa", title:"Cafe Kaffa", discipline:"Wellness brand identity", role:"",
       cover:"images/cafe-kaffa-cover.jpg", bg:"#F0E9E1", fit:true, coverAlt:"Cafe Kaffa Coffee and Community brand cover", brief:"", deliverables:"", problem:"", reasoning:"",
       year:"", outcome:"", credits:"",
+      stream:[
+        { src:"images/Kaffa/1.mp4", alt:"Cafe Kaffa brand identity video", type:"video" },
+        { src:"images/Kaffa/2.mp4", alt:"Cafe Kaffa motion showcase", type:"video" },
+        { src:"images/Kaffa/3.png", alt:"Cafe Kaffa brand slide 3" },
+        { src:"images/Kaffa/4.png", alt:"Cafe Kaffa brand slide 4" },
+        { src:"images/Kaffa/5.mp4", alt:"Cafe Kaffa motion showcase 2", type:"video" },
+        { src:"images/Kaffa/6.png", alt:"Cafe Kaffa brand slide 6" },
+        { src:"images/Kaffa/7.png", alt:"Cafe Kaffa brand slide 7" },
+        { src:"images/Kaffa/8.png", alt:"Cafe Kaffa brand slide 8" },
+        { src:"images/Kaffa/9.png", alt:"Cafe Kaffa brand slide 9" },
+        { src:"images/Kaffa/10.mp4", alt:"Cafe Kaffa motion showcase 3", type:"video" },
+        { src:"images/Kaffa/11.png", alt:"Cafe Kaffa brand slide 11" },
+        { src:"images/Kaffa/12.png", alt:"Cafe Kaffa brand slide 12" },
+        { src:"images/Kaffa/13.png", alt:"Cafe Kaffa brand slide 13" },
+        { src:"images/Kaffa/14.png", alt:"Cafe Kaffa brand slide 14" },
+        { src:"images/Kaffa/15.png", alt:"Cafe Kaffa brand slide 15" },
+        { src:"images/Kaffa/16.png", alt:"Cafe Kaffa brand slide 16" },
+        { src:"images/Kaffa/17.png", alt:"Cafe Kaffa brand slide 17" },
+        { src:"images/Kaffa/18.png", alt:"Cafe Kaffa brand slide 18" },
+        { src:"images/Kaffa/19.png", alt:"Cafe Kaffa brand slide 19" },
+        { src:"images/Kaffa/20.png", alt:"Cafe Kaffa brand slide 20" },
+        { src:"images/Kaffa/21.png", alt:"Cafe Kaffa brand slide 21" },
+        { src:"images/Kaffa/22.png", alt:"Cafe Kaffa brand slide 22" },
+        { src:"images/Kaffa/23.png", alt:"Cafe Kaffa brand slide 23" },
+        { src:"images/Kaffa/24.png", alt:"Cafe Kaffa brand slide 24" },
+        { src:"images/Kaffa/25.png", alt:"Cafe Kaffa brand slide 25" },
+        { src:"images/Kaffa/26.png", alt:"Cafe Kaffa brand slide 26" },
+        { src:"images/Kaffa/27.png", alt:"Cafe Kaffa brand slide 27" }
+      ],
       gallery:[ {label:"Logo development",src:"",alt:""}, {label:"Color and typography",src:"",alt:""}, {label:"Layouts",src:"",alt:""}, {label:"Final applications",src:"",alt:""} ] },
     { id:"gutgo", title:"Gutgo", discipline:"Probiotic packaging and brand identity", role:"",
       cover:"images/gutgo-cover.png", bg:"#153125", fit:true, coverAlt:"Gutgo Brand Guidelines cover", brief:"", deliverables:"", problem:"", reasoning:"",
       year:"", outcome:"", credits:"",
+      stream:[
+        { src:"images/Gutgo project/1 (2).png", alt:"Gutgo Brand Guidelines cover" },
+        { src:"images/Gutgo project/1 (3).png", alt:"About Gutgo" },
+        { src:"images/Gutgo project/1 (6).png", alt:"Gutgo logo construction grid" },
+        { src:"images/Gutgo project/1 (8).png", alt:"Gutgo brand color palette" },
+        { src:"images/Gutgo project/1 (9).png", alt:"Gutgo typography Satoshi" },
+        { src:"images/Gutgo project/1 (4).png", alt:"Gutgo brand mood and lifestyle grid" },
+        { src:"images/Gutgo project/1 (11).png", alt:"Gutgo Daily Probiotic bottle render" },
+        { src:"images/Gutgo project/1 (5).png", alt:"Gutgo supports gut health campaign" },
+        { src:"images/Gutgo project/1 (7).png", alt:"Gutgo Happy Gut Happy You campaign" },
+        { src:"images/Gutgo project/1 (10).png", alt:"Gutgo packaging box and bottle" },
+        { src:"images/Gutgo project/1 (12).png", alt:"Gutgo gym and lifestyle mockups" },
+        { src:"images/Gutgo project/1 (13).png", alt:"Gutgo gym bag flatlay" },
+        { src:"images/Gutgo project/1 (1).png", alt:"Gutgo packaging stack and thank you" }
+      ],
       gallery:[ {label:"Logo development",src:"",alt:""}, {label:"Color and typography",src:"",alt:""}, {label:"Packaging",src:"",alt:""}, {label:"Final applications",src:"",alt:""} ] },
     { id:"healed-you", title:"Healed You", discipline:"Campaign and social media design", role:"",
       cover:"images/healed-you-cover.jpg", bg:"#050608", fit:false, coverAlt:"Healed You campaign cover", brief:"", deliverables:"", problem:"", reasoning:"",
@@ -593,10 +637,11 @@ var CONFIG = {
 
   /* case study view */
   function renderStreamItem(item, i){
+    var url = esc(encodeURI(item.src));
     if(item.type === 'video' || /\.(mp4|webm|mov)$/i.test(item.src)){
-      return '<video src="' + esc(item.src) + '" autoplay loop muted playsinline controls preload="metadata" aria-label="' + esc(item.alt || 'Project video') + '"></video>';
+      return '<video src="' + url + '" autoplay loop muted playsinline preload="metadata" aria-label="' + esc(item.alt || 'Project video') + '"></video>';
     }
-    return '<img src="' + esc(item.src) + '" alt="' + esc(item.alt || '') + '"' + (i > 0 ? ' loading="lazy" decoding="async"' : '') + '>';
+    return '<img src="' + url + '" alt="' + esc(item.alt || '') + '"' + (i > 0 ? ' loading="lazy" decoding="async"' : '') + '>';
   }
   function renderCase(i){
     var p = C.projects[i], n = C.projects[(i + 1) % C.projects.length];
