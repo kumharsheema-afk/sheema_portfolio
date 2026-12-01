@@ -401,6 +401,24 @@ var CONFIG = {
     { id:"healed-you", title:"Healed You", discipline:"Campaign and social media design", role:"",
       cover:"images/healed-you-cover.jpg", bg:"#050608", fit:false, coverAlt:"Healed You campaign cover", brief:"", deliverables:"", problem:"", reasoning:"",
       year:"", outcome:"", credits:"",
+      stream:[
+        { src:"images/healed you/1.mp4", alt:"Healed You brand showcase video", type:"video", poster:"images/healed-you-cover.jpg" },
+        { src:"images/healed you/2.png", alt:"Healed You brand introduction — Fitness meets progress" },
+        { src:"images/healed you/3.png", alt:"Healed You wordmark showcase" },
+        { src:"images/healed you/4.png", alt:"Healed You brand color palette" },
+        { src:"images/healed you/5.png", alt:"Healed You app icon and pass cards" },
+        { src:"images/healed you/6.png", alt:"Healed You logo construction" },
+        { src:"images/healed you/7.png", alt:"Healed You typography Sport Break and Poppins" },
+        { src:"images/healed you/8.png", alt:"Healed You social media campaign templates" },
+        { src:"images/healed you/9.png", alt:"Healed You mobile app UI screens" },
+        { src:"images/healed you/10.png", alt:"Healed You website laptop mockup" },
+        { src:"images/healed you/11.png", alt:"Healed You gym interior branding" },
+        { src:"images/healed you/12.png", alt:"Healed You apparel and gear merchandise" },
+        { src:"images/healed you/13.png", alt:"Healed You membership card mockup" },
+        { src:"images/healed you/14.png", alt:"Healed You exterior signage" },
+        { src:"images/healed you/15.png", alt:"Healed You mark in gym environment" },
+        { src:"images/healed you/16.png", alt:"Healed You outdoor billboard campaign" }
+      ],
       gallery:[ {label:"Campaign concepts",src:"",alt:""}, {label:"Layouts",src:"",alt:""}, {label:"Social media series",src:"",alt:""}, {label:"Final applications",src:"",alt:""} ] }
   ]
 };
@@ -639,7 +657,8 @@ var CONFIG = {
   function renderStreamItem(item, i){
     var url = esc(encodeURI(item.src));
     if(item.type === 'video' || /\.(mp4|webm|mov)$/i.test(item.src)){
-      return '<video src="' + url + '" autoplay loop muted playsinline preload="metadata" aria-label="' + esc(item.alt || 'Project video') + '"></video>';
+      var poster = item.poster ? ' poster="' + esc(encodeURI(item.poster)) + '"' : '';
+      return '<video src="' + url + '"' + poster + ' autoplay loop muted playsinline preload="metadata" aria-label="' + esc(item.alt || 'Project video') + '"></video>';
     }
     return '<img src="' + url + '" alt="' + esc(item.alt || '') + '"' + (i > 0 ? ' loading="lazy" decoding="async"' : '') + '>';
   }
