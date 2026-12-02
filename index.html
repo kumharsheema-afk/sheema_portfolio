@@ -227,9 +227,9 @@ header.top{background:var(--ivory);border-radius:999px;padding:10px 14px 10px 26
 .case{background:var(--ivory);border-radius:32px;padding:34px 36px 56px;margin-bottom:40px;box-shadow:0 14px 34px rgba(0,0,0,.14)}
 footer{background:var(--ivory);border-radius:999px;width:fit-content;max-width:100%;margin:26px auto 34px;padding:10px 24px;border-top:0}
 .wm .l{display:inline-block;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.wm .s,.wm .g{display:inline-block;transition:transform .28s cubic-bezier(.3,1.7,.5,1)}
+.wm .s,.wm .g{display:inline-block;transition:transform .28s cubic-bezier(.3,1.7,.5,1),color .22s ease,text-shadow .22s ease}
 .wm .l:hover,.wm .l.pop{z-index:2}
-.wm .s:hover,.wm .l:hover .g,.wm .l.pop .g{transform:translateY(-.07em) scale(1.14) rotate(-3deg);color:#9a0a0e;-webkit-text-stroke:1.1px #450205;filter:url(#rubyGlass)}
+.wm .s:hover,.wm .l:hover .g,.wm .l.pop .g{transform:translate(-.03em,-.08em) scale(1.12) rotate(-3deg);color:#C43C33;text-shadow:-1px -1px 0 rgba(255,228,218,.85),1px 1px 0 #8C231D,2px 2px 0 #7D1D18,3px 3px 0 #6E1813,4px 4px 0 #5E130F,5px 5px 0 #4E0E0B,6px 6px 0 #3F0A08,7px 10px 14px rgba(72,22,12,.24)}
 .ticker{background:linear-gradient(110deg,#A9B1E6,#EBA9A1) left center/0% 100% no-repeat,var(--sand);transition:background-size .45s cubic-bezier(.2,.8,.2,1)}
 .ticker:hover{background:linear-gradient(110deg,#A9B1E6,#EBA9A1) left center/100% 100% no-repeat,var(--sand)}
 .ticker i{display:inline-block;transition:transform .5s,color .3s}
@@ -287,39 +287,6 @@ footer{background:var(--ivory);border-radius:999px;width:fit-content;max-width:1
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:fixed;left:-9999px;pointer-events:none" aria-hidden="true">
-  <defs>
-    <filter id="rubyGlass" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
-      <feMorphology in="SourceAlpha" operator="erode" radius="2.6" result="eroded"/>
-      <feGaussianBlur in="eroded" stdDeviation="2.2" result="inBlur"/>
-      <feComposite in="SourceAlpha" in2="inBlur" operator="out" result="bevMask"/>
-      <feFlood flood-color="#350103" flood-opacity="0.78" result="darkRuby"/>
-      <feComposite in="darkRuby" in2="bevMask" operator="in" result="inBev"/>
-      <feMerge result="glassBody">
-        <feMergeNode in="SourceGraphic"/>
-        <feMergeNode in="inBev"/>
-      </feMerge>
-      <feComponentTransfer in="glassBody" result="clearRuby">
-        <feFuncA type="linear" slope="0.64"/>
-      </feComponentTransfer>
-      <feGaussianBlur in="SourceAlpha" stdDeviation="1.0" result="edgeBlur"/>
-      <feOffset in="edgeBlur" dx="2.0" dy="2.5" result="tlOff"/>
-      <feComposite in="SourceAlpha" in2="tlOff" operator="out" result="tlMask"/>
-      <feFlood flood-color="#ffffff" flood-opacity="0.90" result="hiWhite"/>
-      <feComposite in="hiWhite" in2="tlMask" operator="in" result="tlSpec"/>
-      <feOffset in="edgeBlur" dx="-1.8" dy="-2.2" result="brOff"/>
-      <feComposite in="SourceAlpha" in2="brOff" operator="out" result="brMask"/>
-      <feFlood flood-color="#ff4833" flood-opacity="0.68" result="hiRim"/>
-      <feComposite in="hiRim" in2="brMask" operator="in" result="brRim"/>
-      <feMerge result="finalJewel">
-        <feMergeNode in="clearRuby"/>
-        <feMergeNode in="brRim"/>
-        <feMergeNode in="tlSpec"/>
-      </feMerge>
-      <feDropShadow in="finalJewel" dx="0" dy="6" stdDeviation="3.5" flood-color="#5a0c0a" flood-opacity="0.30"/>
-    </filter>
-  </defs>
-</svg>
 
 <script>
 /* =====================================================================
