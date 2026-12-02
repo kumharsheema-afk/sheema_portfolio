@@ -82,28 +82,48 @@ header nav .res{border:2px solid var(--navy);border-radius:999px;padding:4px 14p
 section{padding:70px 0 30px}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:34px 28px;align-items:start}
 .card{display:block;text-decoration:none;color:inherit;position:relative;transition:transform .25s}
-.card:nth-child(1){grid-column:span 8}.card:nth-child(2){grid-column:span 4;margin-top:60px}.card:nth-child(3){grid-column:span 5}.card:nth-child(4){grid-column:span 7;margin-top:40px}.card:nth-child(5){grid-column:3 / span 8;margin-top:28px}
+.card:nth-child(1){grid-column:span 8}.card:nth-child(2){grid-column:span 4;margin-top:60px}.card:nth-child(3){grid-column:span 5}.card:nth-child(4){grid-column:span 7;margin-top:40px}.card:nth-child(5){grid-column:span 6}.card:nth-child(6){grid-column:span 6;margin-top:34px}
 .cover{position:relative;background:var(--paper);padding:10px;border-radius:6px;box-shadow:0 2px 0 rgba(98,63,27,.08),0 12px 26px rgba(63,73,165,.14);transition:box-shadow .25s,transform .25s}
 .cover::after{content:"";position:absolute;inset:0;background:var(--yellow);border-radius:6px;transform:rotate(1.6deg);z-index:-1;opacity:.6}
 .card:nth-child(even) .cover::after{transform:rotate(-1.8deg);background:var(--yellow);opacity:.5}
 .card:hover .cover,.card:focus-visible .cover{transform:translateY(-6px);box-shadow:0 4px 0 rgba(98,63,27,.08),0 22px 36px rgba(63,73,165,.24)}
 .cover .im{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:4/3}
 .cover .im::after{content:"";position:absolute;inset:0;background:rgba(255,248,239,.56);pointer-events:none;transition:opacity .35s ease;z-index:1}
+.card:nth-child(6) .cover .im::after{background:rgba(255,248,239,.22)}
 .card:hover .cover .im::after,.card:focus-visible .cover .im::after{opacity:0}
-.card:nth-child(1) .cover,.card:nth-child(5) .cover{background:var(--ivory);padding:14px}
+.card:nth-child(1) .cover,.card:nth-child(5) .cover,.card:nth-child(6) .cover{background:var(--ivory);padding:14px}
 .card:nth-child(2) .cover,.card:nth-child(4) .cover{background:var(--sand)}
 .card:nth-child(3) .cover{background:var(--pyellow)}
 .slide{position:absolute;left:0;bottom:0;z-index:2;white-space:nowrap;font-size:clamp(.78rem,1.05vw,.95rem);background:var(--navy);color:var(--ivory);font-weight:700;padding:9px 14px;border-radius:0 14px 0 0;transform:translateY(101%);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
 .card:hover .slide,.card:focus-visible .slide{transform:none}
 .more{display:none;color:var(--navy);font-weight:700;margin-top:6px}
 @media (hover:none),(max-width:860px){.slide{display:none}.more{display:block}}
-.card:nth-child(1) .im{aspect-ratio:16/11}.card:nth-child(2) .im{aspect-ratio:4/5}.card:nth-child(5) .im{aspect-ratio:16/9}
+.card:nth-child(1) .im{aspect-ratio:16/11}.card:nth-child(2) .im{aspect-ratio:4/5}.card:nth-child(5) .im,.card:nth-child(6) .im{aspect-ratio:16/10}
 .cover img{width:100%;height:100%;object-fit:cover}
 .triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;height:100%;padding:12px;background:linear-gradient(135deg,#EAE0D5,#F6EFE6)}
 .triptych img{width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 6px 14px rgba(98,63,27,.18)}
+.orbit-stage{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 42%,#FAF3EA,#E9DEC9)}
+.orbit-card{position:absolute;left:50%;top:53%;width:42%;height:74%;padding:6px;border-radius:8px;background:var(--paper);border:1.5px solid rgba(98,63,27,.14);box-shadow:0 12px 24px rgba(42,27,12,.22);animation:conceptOrbit 18s linear infinite;will-change:transform,opacity}
+.orbit-card:nth-child(2){animation-delay:-6s}
+.orbit-card:nth-child(3){animation-delay:-12s}
+.orbit-card img{width:100%;height:100%;object-fit:contain;border-radius:4px;background:#F5EDE2;display:block}
+@keyframes conceptOrbit{
+  0%{transform:translate(-50%,-50%) translate3d(0%,4%,0) scale(1.04) rotate(0deg);z-index:4;opacity:1}
+  8.33%{transform:translate(-50%,-50%) translate3d(42%,2%,0) scale(.97) rotate(2.5deg);z-index:3;opacity:.98}
+  16.67%{transform:translate(-50%,-50%) translate3d(70%,-2%,0) scale(.86) rotate(4deg);z-index:3;opacity:.94}
+  25%{transform:translate(-50%,-50%) translate3d(78%,-6%,0) scale(.76) rotate(4.5deg);z-index:2;opacity:.88}
+  33.33%{transform:translate(-50%,-50%) translate3d(66%,-9%,0) scale(.68) rotate(3.5deg);z-index:1;opacity:.82}
+  50%{transform:translate(-50%,-50%) translate3d(0%,-11%,0) scale(.62) rotate(0deg);z-index:1;opacity:.76}
+  66.67%{transform:translate(-50%,-50%) translate3d(-66%,-9%,0) scale(.68) rotate(-3.5deg);z-index:1;opacity:.82}
+  75%{transform:translate(-50%,-50%) translate3d(-78%,-6%,0) scale(.76) rotate(-4.5deg);z-index:2;opacity:.88}
+  83.33%{transform:translate(-50%,-50%) translate3d(-70%,-2%,0) scale(.86) rotate(-4deg);z-index:3;opacity:.94}
+  91.67%{transform:translate(-50%,-50%) translate3d(-42%,2%,0) scale(.97) rotate(-2.5deg);z-index:3;opacity:.98}
+  100%{transform:translate(-50%,-50%) translate3d(0%,4%,0) scale(1.04) rotate(0deg);z-index:4;opacity:1}
+}
 .card:nth-child(1)::before{content:"";position:absolute;top:-20px;left:30px;width:20px;height:54px;border:3px solid #9AA3B8;border-radius:12px;z-index:2;transform:rotate(8deg)}
 .card:nth-child(3) .cover::before{content:"";position:absolute;top:-12px;left:42%;width:92px;height:26px;background:rgba(237,189,96,.7);transform:rotate(-3deg);z-index:2}
 .card:nth-child(5) .cover::before{content:"";position:absolute;top:-12px;left:43%;width:98px;height:26px;background:rgba(237,189,96,.75);transform:rotate(-2deg);z-index:2}
+.card:nth-child(6) .cover::before{content:"";position:absolute;top:-12px;right:24%;width:94px;height:26px;background:rgba(237,189,96,.75);transform:rotate(4deg);z-index:2}
 .cap{padding:14px 4px 0}
 .cap h3{font-size:clamp(1.3rem,2.6vw,1.9rem)}
 .cap p{margin:4px 0 0;font-size:.95rem}
@@ -169,6 +189,20 @@ footer{padding:26px 0 40px;font-size:.9rem;border-top:2px dashed rgba(63,73,165,
 .stack-num{font:700 .78rem var(--body);letter-spacing:.16em;color:var(--red)}
 .stack-title{font-family:var(--head);font-size:1.02rem;color:var(--navy)}
 @media (max-width:760px){.stack-card{top:calc(44px + var(--i,0) * 6px);width:min(100%,380px);margin-bottom:36vh}.stack-frame img{max-height:60vh}}
+.orbit-stage.case-orbit{height:clamp(300px,54vh,480px);border-radius:18px;box-shadow:0 16px 36px rgba(63,73,165,.18);border:1.5px solid rgba(98,63,27,.12)}
+.orbit-stage.case-orbit .orbit-card{width:min(38%,340px);height:80%;padding:10px 10px 12px;display:flex;flex-direction:column;gap:8px;cursor:zoom-in;animation-duration:21s;box-shadow:0 22px 46px rgba(42,27,12,.26)}
+.orbit-stage.case-orbit .orbit-card:nth-child(2){animation-delay:-7s}
+.orbit-stage.case-orbit .orbit-card:nth-child(3){animation-delay:-14s}
+.orbit-stage.case-orbit .orbit-card img{flex:1;min-height:0;object-fit:contain;border-radius:6px}
+.orbit-cap{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.86rem}
+.orbit-cap b{font-family:var(--head);font-weight:400;color:var(--navy);font-size:.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orbit-cap span{font-weight:700;font-size:.74rem;letter-spacing:.14em;color:var(--red);flex-shrink:0}
+.orbit-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.orbit-thumb{background:var(--paper);border:1.5px solid rgba(98,63,27,.14);border-radius:12px;padding:10px;text-align:left;cursor:zoom-in;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 20px rgba(63,73,165,.12)}
+.orbit-thumb:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(63,73,165,.2)}
+.orbit-thumb img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#F5EDE2;border-radius:6px;display:block}
+.orbit-thumb .orbit-cap{padding:8px 4px 2px}
+@media (max-width:760px){.orbit-stage.case-orbit{height:280px}.orbit-stage.case-orbit .orbit-card{width:44%;height:82%;padding:6px}.orbit-thumbs{grid-template-columns:1fr}}
 .lb-card{position:relative;max-width:min(94vw,920px);max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:12px}
 .lb-card img{max-width:100%;max-height:80vh;width:auto;height:auto;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5);background:#111}
 .lb-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;color:var(--ivory);font-weight:700}
@@ -460,6 +494,21 @@ var CONFIG = {
         { src:"images/Creative stuff/1 (5).jpg", title:"Leave or Believe", alt:"Leave or Believe graphic poster design" },
         { src:"images/Creative stuff/1 (5).png", title:"The Mute Witness", alt:"The Mute Witness film poster design" }
       ],
+      gallery:[] },
+    { id:"concept-art", title:"Concept Art", discipline:"Environment, character & sci-fi illustration", role:"",
+      hoverLabel:"View concept art", layout:"orbit", coverLayout:"orbit",
+      covers:[
+        "images/Concept art/Dark Fantasy Background Concept Art 1.png",
+        "images/Concept art/Dark Fantasy Concept Character Art - Vaelith 2.png",
+        "images/Concept art/Sci fi-Raven 3.png"
+      ],
+      cover:"images/Concept art/Sci fi-Raven 3.png", coverAlt:"Concept Art collection cover", brief:"", deliverables:"", problem:"", reasoning:"",
+      year:"", outcome:"", credits:"",
+      stream:[
+        { src:"images/Concept art/Dark Fantasy Background Concept Art 1.png", title:"Dark Fantasy Background", alt:"Dark Fantasy Background Concept Art citadel and bridge landscape" },
+        { src:"images/Concept art/Dark Fantasy Concept Character Art - Vaelith 2.png", title:"Vaelith — Character Art", alt:"Dark Fantasy Concept Character Art Vaelith" },
+        { src:"images/Concept art/Sci fi-Raven 3.png", title:"Sci-Fi Raven", alt:"Sci-Fi Raven mechanical bird and rider over futuristic city" }
+      ],
       gallery:[] }
   ]
 };
@@ -582,7 +631,9 @@ var CONFIG = {
     var a = imgWrapAttrs(p);
     var lbl = esc(p.hoverLabel || 'View brand identity');
     var inner = (p.covers && p.covers.length)
-      ? '<div class="triptych">' + p.covers.map(function(c, idx){ return '<img src="' + esc(encodeURI(c)) + '" alt="' + esc(p.title + ' poster ' + (idx + 1)) + '" decoding="async">'; }).join('') + '</div>'
+      ? (p.coverLayout === 'orbit'
+        ? '<div class="orbit-stage">' + p.covers.map(function(c, idx){ return '<div class="orbit-card"><img src="' + esc(encodeURI(c)) + '" alt="' + esc(p.title + ' artwork ' + (idx + 1)) + '" decoding="async"></div>'; }).join('') + '</div>'
+        : '<div class="triptych">' + p.covers.map(function(c, idx){ return '<img src="' + esc(encodeURI(c)) + '" alt="' + esc(p.title + ' poster ' + (idx + 1)) + '" decoding="async">'; }).join('') + '</div>')
       : media(p.cover, p.coverAlt, p.coverAlt || p.title + ' cover', true);
     return '<a class="card" href="#' + p.id + '"><div class="cover"><div class="im' + a.cls + '"' + a.st + '>' + inner + '<span class="slide" aria-hidden="true">' + lbl + ' ↗</span></div></div>' +
       '<div class="cap"><h3>' + esc(p.title) + '</h3><p>' + esc(p.discipline) + '</p>' + (p.role ? '<p class="role">' + esc(p.role) + '</p>' : '') + '<span class="more">' + lbl + ' ↗</span></div></a>';
@@ -806,6 +857,20 @@ var CONFIG = {
             '<div class="stack-frame"><img src="' + esc(encodeURI(item.src)) + '" alt="' + esc(item.alt || item.title || '') + '"' + (idx > 3 ? ' loading="lazy" decoding="async"' : '') + '>' +
             '<div class="stack-meta"><span class="stack-num">' + num + '</span><span class="stack-title">' + esc(item.title || '') + '</span></div></div></div>';
         }).join('') + '</div>';
+    } else if(p.layout === 'orbit' && p.stream && p.stream.length){
+      bodyHtml = '<p class="stack-hint">Continuously rotating showcase · Click any artwork to zoom</p>' +
+        '<div class="orbit-stage case-orbit">' + p.stream.map(function(item, idx){
+          var num = '0' + (idx + 1);
+          return '<div class="orbit-card" tabindex="0" role="button" data-idx="' + idx + '" aria-label="Open ' + esc(item.title || ('Artwork ' + (idx + 1))) + '">' +
+            '<img src="' + esc(encodeURI(item.src)) + '" alt="' + esc(item.alt || item.title || '') + '" decoding="async">' +
+            '<div class="orbit-cap"><b>' + esc(item.title || '') + '</b><span>' + num + '</span></div></div>';
+        }).join('') + '</div>' +
+        '<div class="orbit-thumbs">' + p.stream.map(function(item, idx){
+          var num = '0' + (idx + 1);
+          return '<button class="orbit-thumb" type="button" data-idx="' + idx + '">' +
+            '<img src="' + esc(encodeURI(item.src)) + '" alt="' + esc(item.alt || item.title || '') + '" decoding="async">' +
+            '<div class="orbit-cap"><b>' + esc(item.title || '') + '</b><span>' + num + '</span></div></button>';
+        }).join('') + '</div>';
     } else if(p.stream && p.stream.length){
       bodyHtml = '<div class="stream">' + p.stream.map(renderStreamItem).join('') + '</div>';
     } else {
@@ -827,6 +892,14 @@ var CONFIG = {
       bodyHtml +
       '<div class="pager"><a class="btn alt" href="#work">← Back to work</a><a class="btn" href="#' + n.id + '">Next: ' + esc(n.title) + ' →</a></div></article></div>';
     if(p.layout === 'parallax' && p.stream && p.stream.length) initParallax(p.stream);
+    if(p.layout === 'orbit' && p.stream && p.stream.length){
+      lbItems = p.stream;
+      $('case').querySelectorAll('.orbit-card,.orbit-thumb').forEach(function(el){
+        var idx = +el.getAttribute('data-idx');
+        el.addEventListener('click', function(){ openLb(idx); });
+        el.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLb(idx); } });
+      });
+    }
   }
 
   /* hash router: #project-id opens a case study, anything else shows the home page */
