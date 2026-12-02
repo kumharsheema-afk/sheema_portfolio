@@ -43,12 +43,8 @@ header nav .res{border:2px solid var(--navy);border-radius:999px;padding:4px 14p
 .hero::after{background:var(--ivory);box-shadow:0 14px 34px rgba(98,63,27,.12);z-index:-1}
 .hero h1{position:relative;margin:0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* WORDMARK: tweak --s-scale (size of the script S), --s-shift (baseline, + moves it down) and --s-gap (gap between S and H, positive prevents touching) */
-.wm{display:flex;align-items:baseline;white-space:nowrap;color:var(--red);font-family:var(--head);font-size:min(7.8vw,5.2rem);line-height:1.08;padding:.24em 0 .14em .06em;--s-scale:1.58;--s-shift:.28em;--s-gap:.05em}
-@media (min-width:861px){.wm{font-size:min(5.9vw,4.9rem)}}
-.wm .s{display:inline-block;width:calc(1em * var(--s-scale));height:calc(1em * var(--s-scale));flex-shrink:0;margin-right:var(--s-gap);position:relative;top:var(--s-shift);z-index:1;animation:sIn .9s cubic-bezier(.2,.7,.2,1) both}
-.wm .s svg{display:block;width:100%;height:100%;overflow:visible}
-@keyframes sIn{from{opacity:0;transform:translateX(-.08em)}to{opacity:1;transform:none}}
+.wm{display:flex;align-items:baseline;white-space:nowrap;color:var(--red);font-family:var(--head);font-size:min(8.6vw,5.2rem);line-height:1.08;padding:.18em 0 .14em}
+@media (min-width:861px){.wm{font-size:min(6.0vw,5.0rem)}}
 .role{font-weight:500;color:var(--brown);font-size:clamp(1.15rem,2.6vw,1.5rem);margin:6px 0 0}
 .sc{font-family:"Pinyon Script","Snell Roundhand","Brush Script MT",cursive;font-size:1.5em;line-height:1.1;margin-right:-.08em;font-weight:400}
 .hero p{font-size:clamp(1.1rem,2.2vw,1.35rem);max-width:30ch;margin:22px 0 28px}
@@ -555,11 +551,8 @@ var CONFIG = {
   /* header, hero, navigation */
   $('logo').textContent = C.name;
   var nm = C.name || '';
-  var rest = nm.slice(1).toUpperCase().split('').map(function(ch){ return ch === ' ' ? '\u00a0' : '<span class="l">' + esc(ch) + '</span>'; }).join('');
-  var first = nm.charAt(0).toUpperCase() === 'S'
-    ? '<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M 15.5 96.5 C 17 81, 37 53, 68 27 C 81 16, 92 7.5, 96.8 9 C 99 9.7, 97 14.5, 91 20 C 85 25.5, 78 29, 73 34" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/><path d="M 96.8 9 C 93 7.8, 84 13, 79 23 C 73.5 34.5, 71.5 52, 60.5 67.5 C 49.5 82.5, 31 87.5, 13.5 85 C 6 83.8, 2.8 77.5, 3.2 67 C 3.8 52, 15.5 31.5, 34 21.8 C 47.5 14.8, 59.5 16.5, 64 24 C 58.5 18.2, 47.5 17.5, 36.2 24.5 C 19 35, 9.2 53.5, 8.8 67.2 C 8.5 75.5, 11.5 80.5, 17.5 81.6 C 33.5 84.2, 47.5 76.5, 56.8 63.5 C 66 50.5, 69.5 33, 75.5 22 C 80.5 13, 91 7.8, 96.8 9 Z" fill="currentColor"/><path d="M 62.6 22.8 C 68.8 29.8, 66.2 44, 57 55 C 47 67, 30.8 71.2, 22.2 64 C 17 59.5, 19.2 51.5, 26.5 52" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/><circle cx="27.8" cy="53.2" r="3.6" fill="currentColor"/></svg>'
-    : esc(nm.charAt(0));
-  $('h1').innerHTML = '<span class="vh">' + esc(nm) + '</span><span class="wm" aria-hidden="true"><span class="s">' + first + '</span><span>' + rest + '</span></span>';
+  var letters = nm.toUpperCase().split('').map(function(ch){ return ch === ' ' ? '\u00a0' : '<span class="l">' + esc(ch) + '</span>'; }).join('');
+  $('h1').innerHTML = '<span class="vh">' + esc(nm) + '</span><span class="wm" aria-hidden="true">' + letters + '</span>';
   $('role').textContent = C.title;
   $('tag').textContent = C.tagline;
   if(C.contact.linkedin) $('linkedinNav').href = C.contact.linkedin;
